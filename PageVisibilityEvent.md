@@ -46,3 +46,7 @@ PageVisibilityEvent.off(callback:Function = null):Boolean は、登録済みの�
 
 callback に null を指定すると、全ての関数を抹消し、true を返します。
 
+<a name="PageVisibilityEvent.isHidden">
+## PageVisibilityEvent.isHidden
+
+PageVisibilityEvent.isHidden():Boolean は、page が hidden 状態で true を返します。
