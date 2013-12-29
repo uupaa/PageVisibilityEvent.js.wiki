@@ -1,8 +1,14 @@
 # PageVisibilityEvent.js
 
-PageVisibilityEvent.js は ブラウザの [Page Visibility Event](http://www.w3.org/TR/page-visibility/
-) またはそれに類似したイベント(focus, blur)をハンドリングし、
-ページの切り替えをフックする機会を提供します。
+PageVisibilityEvent.js は ブラウザの [visibility change event](http://www.w3.org/TR/page-visibility/
+) や、それに類似したイベント(focus, blur)をハンドリングし、ページの切り替えを検出する機能を提供します。
+
+## ブラウザ毎の PageVisibilityEvent の実装状況
+
+ブラウザ毎の PageVisibilityEvent の実装状況です。 
+visibility change event が利用できない環境は、このライブラリがその違いを吸収します( compatibility:polyfilled )。 
+    
+Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、正しく動作しません。
 
 | Browser               | tab open | tab blur         | tab focus        | tab  close | compatibility  |
 |-----------------------|----------|------------------|------------------|------------|----------------|
@@ -16,7 +22,6 @@ PageVisibilityEvent.js は ブラウザの [Page Visibility Event](http://www.w3
 | Android Browser 2.3.6 | pageshow | (none)           | (none)           | pagehide   | none(not work) |
 | Android Browser 4.0.1 | pageshow | blur             | focus            | pagehide   |  polyfilled    |
  
-
 <a name="PageVisibilityEvent.on">
 ## PageVisibilityEvent.on
 
