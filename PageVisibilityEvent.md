@@ -5,7 +5,8 @@ PageVisibilityEvent.js は ブラウザの [visibility change event](http://www.
 
 ## ブラウザ毎の PageVisibilityEvent の実装状況
 
-ブラウザ毎の PageVisibilityEvent の実装状況です。 
+ブラウザ毎の PageVisibilityEvent の実装状況です。
+
 visibility change event が利用できない環境は、このライブラリがその違いを吸収します( compatibility:polyfilled )。 
     
 Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、正しく動作しません。
