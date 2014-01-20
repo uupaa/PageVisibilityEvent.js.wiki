@@ -3,7 +3,7 @@
 PageVisibilityEvent.js は ブラウザの [visibility change event](http://www.w3.org/TR/page-visibility/
 ) や、それに類似したイベント(focus, blur)をハンドリングし、ページの切り替えを検出する機能を提供します。
 
-ページの切り替えを検出し、サウンドの再生を PAUSE/RESUME したり、通信を控えめにしたい場合などに、このライブラリが活用できます。
+ページの切り替えを検出し、サウンドの再生を PAUSE / RESUME したり、通信を控えめにしたい場合などに、このライブラリが活用できます。
 
 ## ブラウザ毎の PageVisibilityEvent の実装状況
 
