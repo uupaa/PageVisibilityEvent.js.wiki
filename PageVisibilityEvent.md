@@ -30,9 +30,9 @@ page-visibility event が利用できない環境でも、PageVisibilityEvent.js
 | Chrome for Android 32 | pageshow | visibilitychange | visibilitychange | (none)     |  yes                     |
 | Mac Chrome 33         | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
 
-## Android 2.3.x では blur, focus を知ることができません
+## Android Browser 2.3.x では blur, focus を知ることができません
 
-Android 2.3.x は、ページ切り替え時に、blur, focus イベントが発生しません。
+Android Browser 2.3.x は、ページ切り替え時に、blur, focus イベントが発生しません。
 そのため、他のブラウザと異なり PageVisibilityEvent.js を導入しても、ページの切り替え(blur, focus)を他のブラウザと同じレベルで細かくハンドリングすることができません。
  
 <a name="PageVisibilityEvent.on">
