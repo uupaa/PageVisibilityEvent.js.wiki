@@ -5,9 +5,9 @@ PageVisibilityEvent.js は ブラウザの [visibility change event](http://www.
 
 ページの切り替えを検出し、サウンドの再生を PAUSE / RESUME したり、通信を控えめにしたい場合などに、このライブラリが活用できます。
 
-## ブラウザ毎の PageVisibilityEvent の実装状況
+## ブラウザの対応
 
-ブラウザ毎の PageVisibilityEvent の実装状況です。
+各ブラウザで発生するページのページ(タブ)切り替えイベントと visibility change event の実装状況です。
 
 visibility change event が利用できない環境でも、PageVisibilityEvent.js がその差分を吸収(polyfill)します。
 
