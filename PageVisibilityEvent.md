@@ -18,7 +18,7 @@ PageVisibilityEvent.js の使いどころです。ページの切り替えで何
 
 page-visibility event が利用できない環境でも、PageVisibilityEvent.js が差分を吸収(polyfill)します。
 
-| Browser               | page open | page blur         | page focus        | page close | page-visibility support |
+| Browser               | page open | page blur         | page focus        | page close | page-visibility spec implement |
 |-----------------------|----------|------------------|------------------|------------|--------------------------|
 | iOS 5.1 MobileSafari  | pageshow | pagehide         | pageshow         | (none)     |  no                      |
 | iOS 6.1 MobileSafari  | pageshow | pagehide         | pageshow         | pagehide   |  no                      |
