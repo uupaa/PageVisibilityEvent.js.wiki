@@ -23,7 +23,7 @@ visibility change event が利用できない環境でも、PageVisibilityEvent.
 | Chrome for Android 32 | pageshow | visibilitychange | visibilitychange | (none)     |  yes                     |
 | Mac Chrome 33         | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
 
-Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、他のブラウザと異なり、PageVisibilityEvent.js を導入してもページの切り替えをハンドリングできません。
+Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、他のブラウザと異なり PageVisibilityEvent.js を導入してもページの切り替えをハンドリングできません。
  
 <a name="PageVisibilityEvent.on">
 ## PageVisibilityEvent.on
