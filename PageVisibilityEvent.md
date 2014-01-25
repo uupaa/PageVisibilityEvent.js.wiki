@@ -13,17 +13,18 @@ visibility change event が利用できない環境は、このライブラリ�
     
 Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、正しく動作しません。
 
-| Browser               | tab open | tab blur         | tab focus        | tab  close | compatibility  |
-|-----------------------|----------|------------------|------------------|------------|----------------|
-| iOS 5.1 MobileSafari  | pageshow | pagehide         | pageshow         | (none)     |  polyfilled    |
-| iOS 6.1 MobileSafari  | pageshow | pagehide         | pageshow         | pagehide   |  polyfilled    |
-| iOS 7.0 MobileSafari  | pageshow | visibilitychange | visibilitychange | pagehide   |    ready       |
-| Mac Safari 6.0.4      | pageshow | blur             | focus            | (none)     |  polyfilled    |
-| Mac Safari 6.1.1      | pageshow | visibilitychange | visibilitychange | pagehide   |    ready       |
-| Mac Chrome 33         | pageshow | visibilitychange | visibilitychange | pagehide   |    ready       |
-| Chrome for Android 32 | pageshow | visibilitychange | visibilitychange | (none)     |    ready       |
-| Android Browser 2.3.6 | pageshow | (none)           | (none)           | pagehide   | none(not work) |
-| Android Browser 4.0.1 | pageshow | blur             | focus            | pagehide   |  polyfilled    |
+| Browser               | tab open | tab blur         | tab focus        | tab  close | visibilitychange support |
+|-----------------------|----------|------------------|------------------|------------|--------------------------|
+| iOS 5.1 MobileSafari  | pageshow | pagehide         | pageshow         | (none)     |  no                      |
+| iOS 6.1 MobileSafari  | pageshow | pagehide         | pageshow         | pagehide   |  no                      |
+| iOS 7.0 MobileSafari  | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
+| Mac Safari 6.0.4      | pageshow | blur             | focus            | (none)     |  no                      |
+| Mac Safari 6.1.1      | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
+| Android Browser 2.3.6 | pageshow | (none)           | (none)           | pagehide   |  no                      |
+| Android Browser 4.0.1 | pageshow | blur             | focus            | pagehide   |  no                      |
+| Chrome for Android 32 | pageshow | visibilitychange | visibilitychange | (none)     |  yes                     |
+| Mac Chrome 33         | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
+
  
 <a name="PageVisibilityEvent.on">
 ## PageVisibilityEvent.on
