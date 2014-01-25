@@ -14,7 +14,7 @@ PageVisibilityEvent.js の使いどころです。ページの切り替えで何
 ## ブラウザの対応
 
 各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/
-) の実装状況です。
+) の実装状況(page-visibility spec implement)です。
 
 page-visibility event が利用できない環境でも、PageVisibilityEvent.js が差分を吸収(polyfill)します。
 
