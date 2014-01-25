@@ -1,17 +1,22 @@
 # PageVisibilityEvent.js
 
-PageVisibilityEvent.js は ブラウザの [visibility change event](http://www.w3.org/TR/page-visibility/
-) や、それに類似したイベント(focus, blur)をハンドリングし、ページの切り替えを検出する機能を提供します。
+PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-visibility/
+) が利用できない環境においても、類似したイベント(focus, blur)をハンドリングし、ページの切り替えを包括的にハンドリングする機能を提供する、クロスブラウザライブラリです。
 
-ページの切り替えを検出し、サウンドの再生を PAUSE / RESUME したり、通信を控えめにしたい場合などに、このライブラリが活用できます。
+## PageVisibilityEvent.js の使いどころ
+
+- BGM を PAUSE / RESUME する
+- ページが隠れた(バックグラウンドになった)タイミングで、通信を控えめにする
+- ページが隠れた(バックグラウンドになった)タイミングで、リソースの解放を行う
 
 ## ブラウザの対応
 
-各ブラウザで発生するページのページ(タブ)切り替えイベントと visibility change event の実装状況です。
+各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/
+) の実装状況です。
 
-visibility change event が利用できない環境でも、PageVisibilityEvent.js がその差分を吸収(polyfill)します。
+page-visibility event が利用できない環境でも、PageVisibilityEvent.js が差分を吸収(polyfill)します。
 
-| Browser               | tab open | tab blur         | tab focus        | tab  close | visibilitychange support |
+| Browser               | page open | page blur         | page focus        | page close | page-visibility support |
 |-----------------------|----------|------------------|------------------|------------|--------------------------|
 | iOS 5.1 MobileSafari  | pageshow | pagehide         | pageshow         | (none)     |  no                      |
 | iOS 6.1 MobileSafari  | pageshow | pagehide         | pageshow         | pagehide   |  no                      |
@@ -23,16 +28,18 @@ visibility change event が利用できない環境でも、PageVisibilityEvent.
 | Chrome for Android 32 | pageshow | visibilitychange | visibilitychange | (none)     |  yes                     |
 | Mac Chrome 33         | pageshow | visibilitychange | visibilitychange | pagehide   |  yes                     |
 
-Android 2.3.x は、タブ切り替え時に、blur, focus イベントが発生しないため、他のブラウザと異なり PageVisibilityEvent.js を導入してもページの切り替えをハンドリングできません。
+Android 2.3.x は、ページ切り替え時に、blur, focus イベントが発生しないため、他のブラウザと異なり PageVisibilityEvent.js を導入してもページの切り替えをハンドリングできません。
  
 <a name="PageVisibilityEvent.on">
 ## PageVisibilityEvent.on
 
-PageVisibilityEvent.on(callback:Function):Boolean は、Page visibility event の発生で、コールバックする関数を登録します。  
+PageVisibilityEvent.on(callback:Function):Boolean は、page-visibility event の発生で、コールバックする関数を登録します。  
 関数は複数登録できますが、同じ関数は一度しか登録できません。
 登録成功で true を返します。
 
-callback は、`callback(pageHide:Boolean, eventType:String)` の形でコールバックします。
+callback は、`callback(pageHide:Boolean, eventType:String)` の形でコールバックします。  
+pageHide は、ページがバックグラウンドに移行した時に true になります。ページがフォアグラウンドに移行した時には false になります。  
+eventType は、"visibilitychange", "webkitvisibilitychange", "pageshow", "pagehide", "focus", "blur" のいずれかになります。通常利用では eventType を利用する機会はないでしょう。
 
 ```js
 PageVisibilityEvent.on(function(pageHide) {
