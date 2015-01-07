@@ -1,5 +1,15 @@
+## API
+
+```js
+function PageVisibilityEvent() { // @desc PageVisibility event dispatcher.
+}
+
+PageVisibilityEvent["on"]       = PageVisibilityEvent_on;       // PageVisibilityEvent.on(callback:Function):Boolean
+PageVisibilityEvent["off"]      = PageVisibilityEvent_off;      // PageVisibilityEvent.off(callback:Function):Boolean
+PageVisibilityEvent["clear"]    = PageVisibilityEvent_clear;    // PageVisibilityEvent.clear():void
+PageVisibilityEvent["isHidden"] = PageVisibilityEvent_isHidden; // PageVisibilityEvent.isHidden():Boolean
+```
  
-<a name="PageVisibilityEvent.on">
 ## PageVisibilityEvent.on
 
 PageVisibilityEvent.on(callback:Function):Boolean は、page-visibility event の発生で、コールバックする関数を登録します。  
@@ -16,14 +26,12 @@ PageVisibilityEvent.on(function(pageHide) {
 });
 ```
 
-<a name="PageVisibilityEvent.off">
 ## PageVisibilityEvent.off
 
 PageVisibilityEvent.off(callback:Function = null):Boolean は、登録済みの関数を抹消します。  
 抹消成功で true を返します。抹消失敗や、未登録の場合は false を返します。  
 callback に null を指定すると、全ての関数を抹消し、true を返します。
 
-<a name="PageVisibilityEvent.isHidden">
 ## PageVisibilityEvent.isHidden
 
 PageVisibilityEvent.isHidden():Boolean は、page hidden 状態で true を返します。
