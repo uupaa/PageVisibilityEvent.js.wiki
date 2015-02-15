@@ -9,6 +9,21 @@ PageVisibilityEvent.js の使いどころです。ページの切り替えで何
 - ページが隠れた(バックグラウンドになった)タイミングで、通信を控えめにする
 - ページが隠れた(バックグラウンドになった)タイミングで、リソースの解放を行う
 
+```js
+PageVisibilityEvent.on(function(pageHide) {
+    console.log(pageHide ? "page hide" : "page show");
+
+    if (pageHide) {
+        sound.pause();
+        network.setBackgroundMode();
+        resource.gc();
+    } else {
+        sound.play();
+        network.setForegroundMode();
+    }
+});
+```
+
 ## ブラウザの対応
 
 各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/
