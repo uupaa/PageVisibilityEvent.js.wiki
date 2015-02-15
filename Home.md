@@ -5,7 +5,7 @@ PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-vis
 
 PageVisibilityEvent.js の使いどころです。ページの切り替えで何かをしたい場合に利用できます。
 
-- サウンドや BGM を PAUSE / RESUME する
+- サウンドや BGM を pause / resume する
 - ページが隠れた(バックグラウンドになった)タイミングで、通信を控えめにする
 - ページが隠れた(バックグラウンドになった)タイミングで、リソースの解放を行う
 
