@@ -1,3 +1,3 @@
-[PageVisibilityEvent](./Home)
+[Home](./Home)
 
 - [PageVisibilityEvent API](./PageVisibilityEvent)
