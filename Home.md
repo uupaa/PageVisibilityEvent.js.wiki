@@ -24,7 +24,7 @@ PageVisibilityEvent.on(function(pageHide) {
 });
 ```
 
-## ブラウザの対応
+## ブラウザ毎のサポート状況
 
 各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/
 ) の実装状況(page-visibility spec implement)です。
