@@ -36,7 +36,8 @@ function handlePageVisibilityEvent(pageHide) {
 
 ## ブラウザ毎のサポート状況
 
-各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/) の実装状況(page-visibility spec implement)です。
+https://github.com/uupaa/PageVisibilityEvent.js/blob/master/test/trace.html から収集した、
+ブラウザ毎のページを表示/非表示タイミングで発生するイベントの一覧です。
 
 | Browser             | page open | page blur        | page focus       | page close |
 |---------------------|-----------|------------------|------------------|------------|
@@ -53,7 +54,7 @@ function handlePageVisibilityEvent(pageHide) {
 | Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
 | Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide   |
 
-### AOSP Browser 2.x をサポートしない理由
+### AOSP Browser 2.x をサポートできない理由
 
 AOSP Browser 2.x では、
 ページの切り替えでイベント(blur, focus)がそもそも発生しないため、
