@@ -34,7 +34,7 @@ function handlePageVisibilityEvent(pageHide) {
 });
 ```
 
-## ブラウザ毎のサポート状況
+## List of events that occur in the page switching
 
 https://github.com/uupaa/PageVisibilityEvent.js/blob/master/test/trace.html から収集した、
 ブラウザ毎のページを表示/非表示タイミングで発生するイベントの一覧です。
