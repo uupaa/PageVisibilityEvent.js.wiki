@@ -5,9 +5,9 @@ PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-vis
 - [page-visibility event](http://www.w3.org/TR/page-visibility/) が利用できない環境においても、類似したイベント(pagehide, pageshow, focus, blur)をハンドリングし、タブ(HTMLページ)の切り替えを包括的にハンドリングする機能を提供します
 - WebKit/Blink系ブラウザで利用できます
     - AOSP(Android) Browser 2.x では動作しません
-- タブの切り替えタイミングで、任意のアクションを起こすことができます
-    - サウンドやBGM を一時停止する/再開することができます
-    - タブが隠れた(バックグラウンドになった)タイミングで通信を控えめにしたり、リソースの解放を行う事ができます
+- タブの切り替え(バックグラウンド ⇔ フォアグラウンド)タイミングで、任意のアクションを起こすことができます
+    - hidden でサウンドやBGMを一時停止し、showで再開することができます
+    - hidden で通信を控えめにしたり、リソースの解放を行う事ができます
 
 ```js
 function pageBuild() {
