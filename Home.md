@@ -31,20 +31,20 @@ PageVisibilityEvent.on(function(pageHide) {
 
 page-visibility event が利用できない環境でも、PageVisibilityEvent.js が差分を吸収(polyfill)します。
 
-| Browser \ PageEvent | page open | page blur        | page focus       | page close          |
-|---------------------|-----------|------------------|------------------|---------------------|
-| iOS 5.1 Safari      | pageshow  | pagehide         | pageshow         | (none)              |
-| iOS 6.1 Safari      | pageshow  | pagehide         | pageshow         | pagehide            |
-| iOS 7.0 Safari      | pageshow  | visibilitychange | visibilitychange | pagehide            |
-| Safari 6.0.4        | pageshow  | blur             | focus            | (none)              |
-| Safari 6.1.1        | pageshow  | visibilitychange | visibilitychange | pagehide            |
-| AOSP Browser 2.3.6  | pageshow  | (none)           | (none)           | pagehide            |
-| AOSP Browser 4.0.1  | pageshow  | blur             | focus            | pagehide            |
-| AOSP Browser 4.3.x  | pageshow  | blur             | focus            | pagehide            |
-| AOSP Browser 4.4.0  | pageshow  | visibilitychange | visibilitychange | pagehide            |
-| Chrome Android 32   | pageshow  | visibilitychange | visibilitychange | (none)              |
-| Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide(sometimes) |
-| Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide            |
+| Browser             | page open | page blur        | page focus       | page close |
+|---------------------|-----------|------------------|------------------|------------|
+| iOS 5.1 Safari      | pageshow  | pagehide         | pageshow         | (none)     |
+| iOS 6.1 Safari      | pageshow  | pagehide         | pageshow         | pagehide   |
+| iOS 7.0 Safari      | pageshow  | visibilitychange | visibilitychange | pagehide   |
+| Safari 6.0.4        | pageshow  | blur             | focus            | (none)     |
+| Safari 6.1.1        | pageshow  | visibilitychange | visibilitychange | pagehide   |
+| AOSP Browser 2.3.6  | pageshow  | (none)           | (none)           | pagehide   |
+| AOSP Browser 4.0.1  | pageshow  | blur             | focus            | pagehide   |
+| AOSP Browser 4.3.x  | pageshow  | blur             | focus            | pagehide   |
+| AOSP Browser 4.4.0  | pageshow  | visibilitychange | visibilitychange | pagehide   |
+| Chrome Android 32   | pageshow  | visibilitychange | visibilitychange | (none)     |
+| Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
+| Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide   |
 
 ## 注意事項
 
