@@ -46,9 +46,7 @@ page-visibility event が利用できない環境でも、PageVisibilityEvent.js
 | Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
 | Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide   |
 
-## 注意事項
+### AOSP Browser 2.3.x 以下はサポートしません
 
-### Android Browser 2.3.x では blur, focus を知ることができません
-
-Android Browser 2.3.x は、ページ切り替え時に、blur, focus イベントが発生しません。
-そのため、他のブラウザと異なり PageVisibilityEvent.js を導入しても、ページの切り替え(blur, focus)を他のブラウザと同じレベルで細かくハンドリングすることができません。
+AOSP(Android) Browser 2.3.x 以下では、ページ切り替え時に blur, focus イベントが発生しないため、
+PageVisibilityEvent.js を導入しても、ページの切り替え(blur, focus)を他のブラウザと同じレベルで細かくハンドリングすることができません。
