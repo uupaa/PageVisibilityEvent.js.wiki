@@ -14,19 +14,25 @@ PageVisibilityEvent["isHidden"] = PageVisibilityEvent_isHidden; // PageVisibilit
 
 PageVisibilityEvent.on(callback:Function):void は page-visibility event の発生でコールバックする関数を登録します。  
 
-callback は、`callback(pageHide:Boolean, eventType:String)` の形でコールバックします。  
-pageHide は、ページがバックグラウンドに移行した時に true になり、ページがフォアグラウンドに移行した時には false になります。  
-eventType は、"visibilitychange", "webkitvisibilitychange", "pageshow", "pagehide", "focus", "blur" のいずれかになります。
+callback は、`callback(hiddenState, eventType:String, suspendedTotalTime: Integer)` の形でコールバックします。
+
+- hiddenState
+    - ページがバックグラウンドに移行した時に true になり、ページがフォアグラウンドに移行した時には false になります
+- eventType
+    - "visibilitychange", "webkitvisibilitychange", "pageshow", "pagehide", "focus", "blur" のいずれかになります
+- suspendedTotalTime
+    - page hidden 中の累計時間です。単位はmsです
+    - これまでにページが3秒間hiddenになっていると、この値は3000になります。
 
 ```js
-PageVisibilityEvent.on(function(pageHide) {
-    console.log(pageHide ? "page hide" : "page show");
+PageVisibilityEvent.on(function(hiddenState) {
+    console.log(hiddenState ? "page hide" : "page show");
 });
 ```
 
 ## PageVisibilityEvent.off
 
-PageVisibilityEvent.off(callback:Function = null):void は、登録済みの関数を抹消します。  
+PageVisibilityEvent.off(callback:Function):void は、登録済みの関数を抹消します。  
 
 ## PageVisibilityEvent.clear
 
