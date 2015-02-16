@@ -20,10 +20,12 @@ function isPageBackgroundMode() {
     return PageVisibilityEvent.isHidden();
 }
 
-function handlePageVisibilityEvent(pageHide) {
-    console.log(pageHide ? "page hide" : "page show");
+function handlePageVisibilityEvent(hiddenState,          // @arg Boolean - true is hidden.
+                                   eventType,            // @arg EventTypeString - "visibilitychange" or "webkitvisibilitychange" or  "pageshow" or  "pagehide" or "focus" or "blur"
+                                   suspendedTotalTime) { // @arg Integer - suspended total time (unit: ms)
+    console.log(hiddenState ? "page hide" : "page show");
 
-    if (pageHide) {
+    if (hiddenState) {
         sound.pause();
         network.setBackgroundMode();
         pageResource.gc();
@@ -59,4 +61,3 @@ https://github.com/uupaa/PageVisibilityEvent.js/blob/master/test/trace.html か�
 AOSP Browser 2.x では、
 ページの切り替えでイベント(blur, focus)がそもそも発生しないため、
 他のブラウザと同じようにハンドリングすることができません。
-
