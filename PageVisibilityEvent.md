@@ -8,25 +8,27 @@ PageVisibilityEvent["on"]       = PageVisibilityEvent_on;       // PageVisibilit
 PageVisibilityEvent["off"]      = PageVisibilityEvent_off;      // PageVisibilityEvent.off(callback:Function):void
 PageVisibilityEvent["clear"]    = PageVisibilityEvent_clear;    // PageVisibilityEvent.clear():void
 PageVisibilityEvent["isHidden"] = PageVisibilityEvent_isHidden; // PageVisibilityEvent.isHidden():Boolean
+PageVisibilityEvent["refHistory"] = PageVisibilityEvent_refHistory; // PageVisibilityEvent.refHistory():Array
+
 ```
  
 ## PageVisibilityEvent.on
 
 PageVisibilityEvent.on(callback:Function):void は page-visibility event の発生でコールバックする関数を登録します。  
 
-callback は、`callback(hiddenState, eventType:String, suspendedTotalTime: Integer)` の形でコールバックします。
+callback は、`callback(hiddenState, eventType:String, suspendedTime: Integer)` の形でコールバックします。
 
 - hiddenState
     - ページがバックグラウンドに移行した時に true になり、ページがフォアグラウンドに移行した時には false になります
 - eventType
     - "visibilitychange", "webkitvisibilitychange", "pageshow", "pagehide", "focus", "blur" のいずれかになります
-- suspendedTotalTime
-    - page hidden 中の累計時間です。単位はmsです
-    - これまでにページが3秒間hiddenになっていると、この値は3000になります。
+- suspendedTime
+    - ページがバックグラウンド(BG)からフォアグラウンド(FG)に移行した際に、FG - BG の時間が設定されています。単位はmsです
+    - ページがフォアグラウンド(FG)からバックグラウンド(BG)に移行したタイミングでは、この値はゼロです。
 
 ```js
-PageVisibilityEvent.on(function(hiddenState) {
-    console.log(hiddenState ? "page hide" : "page show");
+PageVisibilityEvent.on(function(hiddenState, eventType, suspendedTime) {
+    console.log(hiddenState ? "page hide" : "page show", eventType, suspendedTime);
 });
 ```
 
@@ -37,6 +39,25 @@ PageVisibilityEvent.off(callback:Function):void は、登録済みの関数を�
 ## PageVisibilityEvent.clear
 
 PageVisibilityEvent.clear():void は、登録済みの関数を全て抹消します。  
+
+## PageVisibilityEvent.refHistory
+
+PageVisibilityEvent.refHistory():Array は、ページのフォアグラウンドとバックグラウンドの切り替え記録を配列で返します。
+
+配列の各要素は、Object { hidden:Boolean, time:Integer } です。
+
+- hidden
+    - ページがバックグラウンドに遷移した場合に true になります。
+- time
+    - イベント発生時刻です。単位はmsです。
+
+```js
+var histories = PageVisibilityEvent.refHistory();
+var eventHistory = histories[0];
+
+histories[0].time;   // event timeStamp 
+histories[0].hidden; // true or false
+```
 
 ## PageVisibilityEvent.isHidden
 
