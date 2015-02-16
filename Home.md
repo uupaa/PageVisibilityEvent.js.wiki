@@ -1,22 +1,32 @@
-PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-visibility/
-) が利用できない環境においても、類似したイベント(focus, blur)をハンドリングし、ページの切り替えを包括的にハンドリングする機能を提供する、クロスブラウザライブラリです。
+PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-visibility/) 機能をシミュレートする軽量なクロスブラウザライブラリです。
 
-## PageVisibilityEvent.js の使いどころ
+## 特徴
 
-PageVisibilityEvent.js の使いどころです。ページの切り替えで何かをしたい場合に利用できます。
-
-- サウンドや BGM を pause / resume する
-- ページが隠れた(バックグラウンドになった)タイミングで、通信を控えめにする
-- ページが隠れた(バックグラウンドになった)タイミングで、リソースの解放を行う
+- [page-visibility event](http://www.w3.org/TR/page-visibility/) が利用できない環境においても、類似したイベント(pagehide, pageshow, focus, blur)をハンドリングし、タブ(HTMLページ)の切り替えを包括的にハンドリングする機能を提供します
+- WebKit/Blink系ブラウザで利用できます
+    - AOSP(Android) Browser 2.x では動作しません
+- タブの切り替えタイミングで、任意のアクションを起こすことができます
+    - サウンドやBGM を一時停止する/再開することができます
+    - タブが隠れた(バックグラウンドになった)タイミングで通信を控えめにしたり、リソースの解放を行う事ができます
 
 ```js
-PageVisibilityEvent.on(function(pageHide) {
+function pageBuild() {
+    PageVisibilityEvent.on(handlePageVisibilityEvent);
+}
+function pageRelese() {
+    PageVisibilityEvent.off(handlePageVisibilityEvent);
+}
+function isPageBackgroundMode() {
+    return PageVisibilityEvent.isHidden();
+}
+
+function handlePageVisibilityEvent(pageHide) {
     console.log(pageHide ? "page hide" : "page show");
 
     if (pageHide) {
         sound.pause();
         network.setBackgroundMode();
-        resource.gc();
+        pageResource.gc();
     } else {
         sound.play();
         network.setForegroundMode();
@@ -26,10 +36,7 @@ PageVisibilityEvent.on(function(pageHide) {
 
 ## ブラウザ毎のサポート状況
 
-各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/
-) の実装状況(page-visibility spec implement)です。
-
-page-visibility event が利用できない環境でも、PageVisibilityEvent.js が差分を吸収(polyfill)します。
+各ブラウザで発生するページ切り替えイベントの一覧と [page-visibility event](http://www.w3.org/TR/page-visibility/) の実装状況(page-visibility spec implement)です。
 
 | Browser             | page open | page blur        | page focus       | page close |
 |---------------------|-----------|------------------|------------------|------------|
@@ -46,7 +53,9 @@ page-visibility event が利用できない環境でも、PageVisibilityEvent.js
 | Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
 | Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide   |
 
-### AOSP Browser 2.3.x 以下はサポートしません
+### AOSP Browser 2.x をサポートしない理由
 
-AOSP(Android) Browser 2.3.x 以下では、ページ切り替え時に blur, focus イベントが発生しないため、
-PageVisibilityEvent.js を導入しても、ページの切り替え(blur, focus)を他のブラウザと同じレベルで細かくハンドリングすることができません。
+AOSP Browser 2.x では、
+ページの切り替えでイベント(blur, focus)がそもそも発生しないため、
+他のブラウザと同じようにハンドリングすることができません。
+
