@@ -42,18 +42,17 @@ PageVisibilityEvent.clear():void は、登録済みの関数を全て抹消し�
 
 ## PageVisibilityEvent.refHistory
 
-PageVisibilityEvent.refHistory():Array は、ページのフォアグラウンドとバックグラウンドの切り替え記録を配列で返します。
+PageVisibilityEvent.refHistory():Array は、ページの切り替え記録の配列を返します。
 
-配列の各要素は、Object { hidden:Boolean, time:Integer } です。
+配列は、`[ { time:Integer, hidden:Boolean }, ... ]` で構成されます。
 
-- hidden
-    - ページがバックグラウンドに遷移した場合に true になります。
 - time
     - イベント発生時刻です。単位はmsです。
+- hidden
+    - ページがフォアグラウンドからバックグラウンドに遷移した場合に true になります
 
 ```js
-var histories = PageVisibilityEvent.refHistory();
-var eventHistory = histories[0];
+var histories = PageVisibilityEvent.refHistory(); // [ { time, hidden }, ... ] 
 
 histories[0].time;   // event timeStamp 
 histories[0].hidden; // true or false
@@ -61,4 +60,4 @@ histories[0].hidden; // true or false
 
 ## PageVisibilityEvent.isHidden
 
-PageVisibilityEvent.isHidden():Boolean は、page hidden 状態で true を返します。
+PageVisibilityEvent.isHidden():Boolean は、バックグラウンド(page hidden)状態で true を返します。
