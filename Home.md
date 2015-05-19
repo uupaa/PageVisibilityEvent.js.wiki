@@ -5,7 +5,7 @@ PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-vis
 - [page-visibility event](http://www.w3.org/TR/page-visibility/) が利用できない環境においても、類似したイベント(pagehide, pageshow, focus, blur)をハンドリングし、タブ(HTMLページ)の切り替えを包括的にハンドリングする機能を提供します
 - WebKit/Blink系ブラウザで利用できます
     - AOSP(Android) Browser 2.x では動作しません
-- タブの切り替え(バックグラウンド ⇔ フォアグラウンド)タイミングで、任意のアクションを起こすことができます
+- タブを切り替えるタイミング(バックグラウンド ⇔ フォアグラウンド)で、任意のアクションを起こすことができます
     - hidden でサウンドやBGMを一時停止し、showで再開することができます
     - hidden で通信を控えめにしたり、リソースの解放を行う事ができます
 
@@ -58,6 +58,7 @@ https://github.com/uupaa/PageVisibilityEvent.js/blob/master/test/trace.html か�
 
 ### AOSP Browser 2.x をサポートできない理由
 
-AOSP Browser 2.x では、
-ページの切り替えでイベント(blur, focus)がそもそも発生しないため、
-他のブラウザと同じようにハンドリングすることができません。
+AOSP(Android) Browser 2.x 系では、
+ページの切り替えでイベント(blur, focus)が発生しないため、
+他のブラウザと同じように polyfill で機能を代替する事ができず、  
+PageVisibilityEvent.js を導入してもハンドリングすることはできません。
