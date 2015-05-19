@@ -16,7 +16,7 @@ PageVisibilityEvent["refHistory"] = PageVisibilityEvent_refHistory; // PageVisib
 
 PageVisibilityEvent.on(callback:Function):void は page-visibility event の発生でコールバックする関数を登録します。  
 
-callback は、`callback(hiddenState, eventType:String, suspendedTime: Integer)` の形でコールバックします。
+callback は、`callback(hiddenState:Boolean, eventType:String, suspendedTime:Integer)` の形でコールバックします。
 
 - hiddenState
     - ページがバックグラウンドに移行した時に true になり、ページがフォアグラウンドに移行した時には false になります
