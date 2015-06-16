@@ -1,4 +1,8 @@
-## API
+# API
+
+PageVisibilityEvent オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.PageVisibilityEvent.xxx` と記述してください。
+
 
 ```js
 function PageVisibilityEvent() { // @desc PageVisibility event dispatcher.
