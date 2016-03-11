@@ -6,8 +6,8 @@ PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-vis
 - WebKit/Blink系ブラウザで利用できます
     - AOSP(Android) Browser 2.x では動作しません
 - タブを切り替えるタイミング(バックグラウンド ⇔ フォアグラウンド)で、任意のアクションを起こすことができます
-    - hidden でサウンドやBGMを一時停止し、showで再開することができます
-    - hidden で通信を控えめにしたり、リソースの解放を行う事ができます
+    - page hidden のタイミングでサウンドやBGMを一時停止し、 page showで再開することができます
+    - page hidden のタイミングで通信を控えめにしたり、リソースの解放を行う事ができます
 
 ```js
 function pageBuild() {
