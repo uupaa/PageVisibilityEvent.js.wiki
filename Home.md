@@ -52,8 +52,8 @@ https://github.com/uupaa/PageVisibilityEvent.js/blob/master/test/trace.html か�
 | AOSP Browser 4.0.1  | pageshow  | blur             | focus            | pagehide   |
 | AOSP Browser 4.3.x  | pageshow  | blur             | focus            | pagehide   |
 | AOSP Browser 4.4.0  | pageshow  | visibilitychange | visibilitychange | pagehide   |
-| Chrome Android 32   | pageshow  | visibilitychange | visibilitychange | (none)     |
-| Chrome Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
+| Chrome for Android 32   | pageshow  | visibilitychange | visibilitychange | (none)     |
+| Chrome for Android 39   | pageshow  | visibilitychange | visibilitychange | pagehide   |
 | Chrome              | pageshow  | visibilitychange | visibilitychange | pagehide   |
 
 ### AOSP Browser 2.x をサポートできない理由
