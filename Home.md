@@ -1,6 +1,6 @@
 PageVisibilityEvent.js は [page-visibility event](http://www.w3.org/TR/page-visibility/) 機能をシミュレートする軽量なクロスブラウザライブラリです。
 
-## 特徴
+## Features
 
 - [page-visibility event](http://www.w3.org/TR/page-visibility/) が利用できない環境においても、類似したイベント(pagehide, pageshow, focus, blur)をハンドリングし、タブ(HTMLページ)の切り替えを包括的にハンドリングする機能を提供します
 - WebKit/Blink系ブラウザで利用できます
