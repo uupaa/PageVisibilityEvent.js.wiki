@@ -1,74 +1,67 @@
 ## Namespace
 
-PageVisibilityEvent オブジェクトは、WebModule 名前空間以下に配置(`WebModule.PageVisibilityEvent`)されています。  
+Entity of PageVisibilityEvent module is located in the global.WebModule.PageVisibilityEvent.  
+If you want [publish to global namespace](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
 
-PageVisibilityEvent.js を読み込む前に [`WebModule.publish = true;`](https://github.com/uupaa/WebModule/wiki/WebModule.js) を行うと、
-PageVisibilityEvent オブジェクトを [GLOBAL 名前空間以下に直接配置](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global) できます。
-
-
-
+> PageVisibilityEvent モジュールの実体は、global.WebModule.PageVisibilityEvent にあります。  
+> [global 名前空間に直接公開](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)する事もできます。その場合は global.PageVisibilityEvent でもアクセス可能になります。
 
 ## API
 
+- [PageVisibilityEvent.enable](#pagevisibilityeventenable)
+    - PageVisibilityEvent が利用可能な場合に true を返します
+- [PageVisibilityEvent.on](#pagevisibilityeventon)
+    - page visibility イベントをハンドリングする関数を登録します
+- [PageVisibilityEvent.off](#pagevisibilityeventoff)
+    - page visibility イベントをハンドリングする関数の登録を解除します
+- [PageVisibilityEvent.end](#pagevisibilityeventend)
+    - page visibility イベントをハンドリングする関数の登録を全て解除し、イベントハンドリングを終了します
+- [PageVisibilityEvent.isHidden](#pagevisibilityeventishidden)
+    - 現在の page visibility が hidden なら true を返します。
 
-```js
-function PageVisibilityEvent() { // @desc PageVisibility event dispatcher.
-}
-
-PageVisibilityEvent["on"]       = PageVisibilityEvent_on;       // PageVisibilityEvent.on(callback:Function):void
-PageVisibilityEvent["off"]      = PageVisibilityEvent_off;      // PageVisibilityEvent.off(callback:Function):void
-PageVisibilityEvent["clear"]    = PageVisibilityEvent_clear;    // PageVisibilityEvent.clear():void
-PageVisibilityEvent["isHidden"] = PageVisibilityEvent_isHidden; // PageVisibilityEvent.isHidden():Boolean
-PageVisibilityEvent["refHistory"] = PageVisibilityEvent_refHistory; // PageVisibilityEvent.refHistory():Array
-
-```
- 
 ## PageVisibilityEvent.on
 
-PageVisibilityEvent.on(callback:Function):void は page-visibility event の発生でコールバックする関数を登録します。  
+PageVisibilityEvent.on(**callback**:Function):void は page visibility event の発生でコールバックする関数を登録します。  
 
-callback は、`callback(hiddenState:Boolean, eventType:String, suspendedTime:Integer)` の形でコールバックします。
+**callback** は、**callback**(**hidden**:Boolean, **eventType**:String):void の形でコールバックします。
 
-- hiddenState
+**callback** は二重登録できません。既に登録されている場合は無視します。
+
+- hidden
     - ページがバックグラウンドに移行した時に true になり、ページがフォアグラウンドに移行した時には false になります
 - eventType
     - "visibilitychange", "webkitvisibilitychange", "pageshow", "pagehide", "focus", "blur" のいずれかになります
-- suspendedTime
-    - ページがバックグラウンド(BG)からフォアグラウンド(FG)に移行した際に、FG - BG の時間が設定されています。単位はmsです
-    - ページがフォアグラウンド(FG)からバックグラウンド(BG)に移行したタイミングでは、この値はゼロです。
 
 ```js
-PageVisibilityEvent.on(function(hiddenState, eventType, suspendedTime) {
-    console.log(hiddenState ? "page hide" : "page show", eventType, suspendedTime);
-});
+if (PageVisibilityEvent.enable) {
+    PageVisibilityEvent.on(function(hidden, eventType) {
+        console.log(hidden ? "page hide" : "page show", eventType);
+    });
+}
 ```
 
 ## PageVisibilityEvent.off
 
-PageVisibilityEvent.off(callback:Function):void は、登録済みの関数を抹消します。  
+PageVisibilityEvent.off(**callback**:Function):void は、登録済みの関数を抹消します。  
 
-## PageVisibilityEvent.clear
+## PageVisibilityEvent.end
 
-PageVisibilityEvent.clear():void は、登録済みの関数を全て抹消します。  
+PageVisibilityEvent.end():void は、リソースを解放します。
 
-## PageVisibilityEvent.refHistory
-
-PageVisibilityEvent.refHistory():Array は、ページの切り替え記録の配列を返します。
-
-配列は、`[ { time:Integer, hidden:Boolean }, ... ]` で構成されます。
-
-- time
-    - イベント発生時刻です。単位はmsです。
-- hidden
-    - ページがフォアグラウンドからバックグラウンドに遷移した場合に true になります
+- 登録済みの関数を全て抹消します
+- PageVisibilityEvent.end() 実行後は PageVisibilityEvent.on() は機能しません
 
 ```js
-var histories = PageVisibilityEvent.refHistory(); // [ { time, hidden }, ... ] 
-
-histories[0].time;   // event timeStamp 
-histories[0].hidden; // true or false
+PageVisibilityEvent.end();
 ```
 
 ## PageVisibilityEvent.isHidden
 
 PageVisibilityEvent.isHidden():Boolean は、バックグラウンド(page hidden)状態で true を返します。
+
+```js
+if (PageVisibilityEvent.enable) {
+    console.log( PageVisibilityEvent.isHidden() ); // true or false
+}
+```
+
